@@ -1,15 +1,16 @@
-# Churn Modelling
+# Bank Customer Churn Analysis
 
-### This project aims to train the best model for predicting customer churn.
+Estimate whether a bank customer exits. The reproducible benchmark compares a weighted classifier with a majority-class baseline on a stratified holdout.
 
-### In this project; first, data is studied and several diagrams are depicted for storytelling. Since we face with unbalanced data, categorical data, outliers, unscaled data and excess of features, related packages from python is utilized to prepare data for modelling. 
-### In the next step, Pycaret Classification is applied over the cleaned data, and top 5 models are picked for further investigation, which are :
+```sh
+python -m pip install -r requirements.txt
+python baseline.py
+```
 
-#### 1. CatBoost
-#### 2. GradientBoosting
-#### 3. AdaBoost
-#### 4. RandomForest
-#### 5. ExtraTrees
+The benchmark removes record IDs and surnames, then fits encoding and scaling on training rows only. It reports F1, precision, recall, and average precision because the positive class is less common.
 
-### Then, the hyper-parametes of each model is tuned using the information from Pycaret tool. After that, tuned models are compared using f1-score metric.
-### The comparison leads to choosing the Gradient Boosting Classifier as the best model for this dataset.
+[ChurnModelling.ipynb](ChurnModelling.ipynb) contains the original EDA and exploratory comparison of CatBoost, Gradient Boosting, AdaBoost, Random Forest, and Extra Trees. Its experimental numbers use a different evaluation protocol.
+
+## Example result
+
+On the bundled holdout, weighted logistic regression achieved **0.499 F1** with **0.700 recall**. Average precision was **0.468** versus a positive-class prevalence of **0.203**.
