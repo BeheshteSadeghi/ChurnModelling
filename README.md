@@ -1,6 +1,20 @@
-# Bank Customer Churn Analysis
+# Bank Customer Churn
 
-Estimate whether a bank customer exits. The reproducible benchmark compares a weighted classifier with a majority-class baseline on a stratified holdout.
+Evaluates a weighted churn classifier on an imbalanced bank customer sample.
+
+[Run the project](#quick-start) · [Verification](#verification) · [Files](#repository-map)
+
+| | |
+| --- | --- |
+| Stack | Python · scikit-learn · pandas |
+| Entry point | [`baseline.py`](baseline.py) |
+| Focus | customer-churn · classification · imbalanced-data · scikit-learn |
+
+## How it works
+
+`Customer records → stratified split → train-only preprocessing → classification metrics`
+
+## Quick start
 
 ```sh
 python -m pip install -r requirements.txt
@@ -11,6 +25,18 @@ The benchmark removes record IDs and surnames, then fits encoding and scaling on
 
 [ChurnModelling.ipynb](ChurnModelling.ipynb) contains the original EDA and exploratory comparison of CatBoost, Gradient Boosting, AdaBoost, Random Forest, and Extra Trees. Its experimental numbers use a different evaluation protocol.
 
-## Example result
+## Verification
 
-On the bundled holdout, weighted logistic regression achieved **0.499 F1** with **0.700 recall**. Average precision was **0.468** versus a positive-class prevalence of **0.203**.
+Weighted logistic regression achieved F1 0.499 and average precision 0.468 on the bundled holdout.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| [`baseline.py`](baseline.py) | Holdout benchmark |
+| [`ChurnModelling.ipynb`](ChurnModelling.ipynb) | Exploration and model comparison |
+| [`Churn.csv`](Churn.csv) | Sample |
+
+## Scope
+
+The benchmark is a supervised study on one sample. Operating thresholds would need evaluation for any real use.
